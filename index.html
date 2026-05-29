@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Etiquetas CFC</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+
+    body{
+      background: #f3f4f6;
+    }
+
+    /* IMPRESSÃO */
+    @media print {
+
+      .force-desktop {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        border: 1px solid black !important;
+      }
+
+      .force-desktop > div {
+        border-right: 1px solid black !important;
+        padding: 1rem !important;
+      }
+
+      .force-desktop > div:last-child {
+        border-right: none !important;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+      font-size: 10px;
+    }
+
+    td {
+      border: 1px solid black;
+      text-align: center;
+      padding: 3px;
+      height: 22px;
+    }
+
+    .card-kit {
+      background: white;
+    }
+
+  </style>
+
+</head>
+
+<body class="p-0">
+
+  <!-- NAVBAR -->
+  <nav class="bg-gray-800 text-white px-4 py-3 flex items-center justify-between">
+
+    <div class="flex items-center gap-3">
+
+      <img
+        src="./cfc.jpeg"
+        alt="Logo"
+        class="h-10 w-10 object-contain">
+
+      <span class="text-lg font-semibold">
+        Etiquetas CFC
+      </span>
+
+    </div>
+
+  </nav>
+
+  <!-- FORM -->
+  <div class="p-4 sm:p-6">
+
+    <div class="max-w-md mx-auto mb-6 space-y-4">
+
+      <!-- NOME -->
+      <div>
+
+        <label
+          for="inputNomeGuerra"
+          class="block mb-2 text-lg font-semibold text-gray-800">
+
+          Nome de Guerra:
+
+        </label>
+
+        <input
+          id="inputNomeGuerra"
+          type="text"
+          placeholder="Ex: DUTRA"
+          class="p-3 border rounded w-full text-base">
+
+      </div>
+
+      <!-- NUMERO -->
+      <div>
+
+        <label
+          for="inputAL"
+          class="block mb-2 text-lg font-semibold text-gray-800">
+
+          Número do AL:
+
+        </label>
+
+        <input
+          id="inputAL"
+          type="number"
+          placeholder="Ex: 694"
+          class="p-3 border rounded w-full text-base">
+
+      </div>
+
+      <!-- BOTÕES -->
+      <div class="flex flex-col sm:flex-row gap-3">
+
+        <button
+          onclick="atualizarAL()"
+          class="bg-gray-700 text-white px-4 py-3 rounded hover:bg-black text-base w-full sm:w-auto">
+
+          Atualizar
+
+        </button>
+
+        <button
+          onclick="gerarPDF()"
+          class="bg-black text-white px-4 py-3 rounded hover:bg-gray-700 text-base w-full sm:w-auto">
+
+          Baixar PDF
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- CONTEUDO PDF -->
+    <div
+      id="pdf-content"
+      class="max-w-4xl mx-auto grid grid-cols-1 gap-4">
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const nomesKits = [
+      "KIT CAMUFLAGEM",
+      "KIT ARMAMENTO",
+      "KIT 1 SOCORROS",
+      "KIT HIGIENE",
+      "KIT COTURNO",
+      "KIT COTURNO",
+      "KIT DIVERSOS"
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const container = document.getElementById('pdf-content');
+
+      nomesKits.forEach(nome => {
+
+        /* QUEBRA DE PAGINA */
+        const quebraPagina =
+          nome === "KIT HIGIENE"
+            ? 'page-break'
+            : '';
+
+        container.insertAdjacentHTML('beforeend', `
+
+          <div class="card-kit border border-black ${quebraPagina}">
+
+            <div class="grid grid-cols-3 divide-x divide-black force-desktop">
+
+              <!-- ESQUERDA -->
+              <div class="flex items-center justify-center p-4">
+
+                <img
+                  src="./cfc.jpeg"
+                  alt="Logo esquerda"
+                  class="h-48 object-contain">
+
+              </div>
+
+              <!-- CENTRO -->
+              <div class="text-center p-4">
+
+                <!-- TITULO -->
+                <h2 class="border-b border-black font-bold text-sm uppercase pb-1">
+
+                  ${nome}
+
+                </h2>
+
+                <!-- IDENTIFICAÇÃO -->
+                <div class="mt-2 space-y-1 text-sm">
+
+                  <p class="al-num font-semibold">
+                    AL DUTRA Nº 694
+                  </p>
+
+                  <p>CFC</p>
+
+                </div>
+
+                <!-- TABELA -->
+                <table>
+
+                  <tr>
+                    <td>ITEM 1</td>
+                    <td>ITEM 2</td>
+                    <td>ITEM 3</td>
+                  </tr>
+
+                  <tr>
+                    <td>ITEM 4</td>
+                    <td>ITEM 5</td>
+                    <td>ITEM 6</td>
+                  </tr>
+
+                  <tr>
+                    <td>ITEM 7</td>
+                    <td>ITEM 8</td>
+                    <td>ITEM 9</td>
+                  </tr>
+
+                </table>
+
+              </div>
+
+              <!-- DIREITA -->
+              <div class="flex items-center justify-center p-4">
+
+                <img
+                  src="./bcom.jpeg"
+                  alt="Logo direita"
+                  class="h-48 object-contain">
+
+              </div>
+
+            </div>
+
+          </div>
+
+        `);
+
+      });
+
+    });
+
+    /* ATUALIZAR AL */
+    function atualizarAL() {
+
+      const numero =
+        document.getElementById('inputAL')
+        .value
+        .trim();
+
+      const nome =
+        document.getElementById('inputNomeGuerra')
+        .value
+        .trim()
+        .toUpperCase();
+
+      const elementosAL =
+        document.querySelectorAll('.al-num');
+
+      elementosAL.forEach(el => {
+
+        el.textContent =
+          `AL ${nome} Nº ${numero}`;
+
+      });
+
+    }
+
+    /* GERAR PDF */
+    function gerarPDF() {
+
+      const element =
+        document.getElementById('pdf-content');
+
+      const opt = {
+
+        margin: 0.2,
+
+        filename: 'etiquetas_cfc.pdf',
+
+        image: {
+          type: 'jpeg',
+          quality: 0.98
+        },
+
+        html2canvas: {
+          scale: 2
+        },
+
+        jsPDF: {
+          unit: 'in',
+          format: 'a4',
+          orientation: 'portrait'
+        },
+
+        pagebreak: {
+          mode: ['css', 'legacy']
+        }
+
+      };
+
+      html2pdf()
+        .from(element)
+        .set(opt)
+        .save();
+
+    }
+
+  </script>
+
+</body>
+
+</html>
+
